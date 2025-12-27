@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Study Buddy | Intelligent Learning</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&family=Heebo:wght@300;400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <div id="message-box"></div>
+
+        <section id="register-screen" class="card">
+            <h2>Sign Up</h2>
+            <p class="subtitle">הצטרפו למהפכת הלמידה ב-AI</p>
+            <form id="register-form">
+                <input type="text" id="reg-username" placeholder="שם משתמש" required>
+                <input type="email" id="reg-email" placeholder="אימייל" required>
+                <input type="password" id="reg-password" placeholder="סיסמה (6+ תווים)" required>
+                <select id="reg-goal" required>
+                    <option value="" disabled selected>מה המטרה שלך?</option>
+                    <option value="JavaScript">JavaScript - מאפס למאסטר</option>
+                    <option value="React">React - פיתוח אפליקציות</option>
+                    <option value="Algorithms">אלגוריתמים ומבני נתונים</option>
+                    <option value="Bagrut">הכנה לבגרות במדעי המחשב</option>
+                </select>
+                <button type="submit" class="btn-primary">צור חשבון</button>
+            </form>
+            <div class="switch-link">כבר יש לך חשבון? <span onclick="showScreen('login')">התחבר כאן</span></div>
+        </section>
+
+        <section id="login-screen" class="card hidden">
+            <h2>Welcome Back</h2>
+            <p class="subtitle">הזן פרטים כדי לחזור לתוכנית שלך</p>
+            <form id="login-form">
+                <input type="text" id="login-id" placeholder="שם משתמש או אימייל" required>
+                <input type="password" id="login-pass" placeholder="סיסמה" required>
+                
+                <div class="remember-me-container">
+                    <input type="checkbox" id="remember-me">
+                    <label for="remember-me">זכור אותי במחשב זה</label>
+                </div>
+
+                <button type="submit" class="btn-primary">התחברות</button>
+            </form>
+            <div class="switch-link">עדיין לא רשום? <span onclick="showScreen('register')">צור חשבון חדש</span></div>
+        </section>
+
+        <section id="dashboard-screen" class="card hidden">
+            <div class="user-header">
+                <button onclick="logout()" class="btn-logout">התנתק</button>
+                <h3 id="welcome-msg">שלום, משתמש</h3>
+            </div>
+            
+            <div class="user-goal-card">
+                <p>המטרה שלך:</p>
+                <h2 id="user-goal-display">JavaScript</h2>
+            </div>
+
+            <div class="ai-section">
+                <p class="ai-title">🤖 מחולל תוכנית לימוד AI</p>
+                <label>כמה שעות פנויות יש לך ביום?</label>
+                <input type="number" id="study-hours" value="2" min="1" max="12">
+                <button onclick="generatePlan()" class="btn-ai">בנה לי תוכנית לימוד אישית ✨</button>
+            </div>
+
+            <div id="plan-result" class="plan-container hidden">
+                <h4>התוכנית החכמה שלך:</h4>
+                <div id="plan-content"></div>
+            </div>
+        </section>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
